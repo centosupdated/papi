@@ -2,13 +2,18 @@
 Summary: Performance Application Programming Interface
 Name: papi
 Version: 5.2.0
-Release: 5%{?dist}
+Release: 10%{?dist}
 License: BSD
 Group: Development/System
 URL: http://icl.cs.utk.edu/papi/
 Source0: http://icl.cs.utk.edu/projects/papi/downloads/%{name}-%{version}.tar.gz
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 Patch100: papi-intel.patch
+Patch200: papi-aarch64.patch
+Patch201: papi-xgene.patch
+Patch300: papi-coverity.patch
+Patch400: papi-hsw_ep.patch
+Patch500: papi-sys_mem_info.patch
 BuildRequires: autoconf
 BuildRequires: doxygen
 BuildRequires: ncurses-devel
@@ -17,8 +22,8 @@ BuildRequires: kernel-headers >= 2.6.32
 BuildRequires: chrpath
 BuildRequires: lm_sensors-devel
 %if %{without bundled_libpfm}
-BuildRequires: libpfm-devel >= 4.4.0-5
-BuildRequires: libpfm-static >= 4.4.0-5
+BuildRequires: libpfm-devel >= 4.4.0-9
+BuildRequires: libpfm-static >= 4.4.0-9
 %endif
 # Following required for net component
 BuildRequires: net-tools
@@ -59,6 +64,11 @@ the PAPI user-space libraries and interfaces.
 %prep
 %setup -q
 %patch100 -p1
+%patch200 -p1
+%patch201 -p1
+%patch300 -p1
+%patch400 -p1
+%patch500 -p1
 
 %build
 %if %{without bundled_libpfm}
@@ -140,6 +150,22 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/*.a
 
 %changelog
+* Thu Oct 16 2014 William Cohen <wcohen@redhat.com> - 5.2.0-10
+- Bump and rebuid for chained build. rhbz1126091
+
+* Wed Oct 15 2014 Frank Ch. Eigler <fche@redhat.com> - 5.2.0-9
+- Make sys_mem_info size dynamic. Related rhbz1152641.
+
+* Tue Oct 14 2014 William Cohen <wcohen@redhat.com> - 5.2.0-8
+- Recognize hsw_ep from libpfm. Related rhbz1126090
+
+* Thu Sep 25 2014 William Cohen <wcohen@redhat.com> - 5.2.0-7
+- Update papi presets for Intel processors. Resolves rhbz1126090 
+- Eliminate some errors found by coverity. Releated rhbz1057778
+
+* Thu Sep 4 2014 William Cohen <wcohen@redhat.com> - 5.2.0-6
+- Add ARM aarch64 (APM X-Gene and Cortex A57)  support.  Resolves rhbz963458.
+
 * Tue Jan 14 2014 William Cohen <wcohen@redhat.com> - 5.2.0-5
 - Add presets for Intel Silvermont.
 
