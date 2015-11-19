@@ -2,7 +2,7 @@
 Summary: Performance Application Programming Interface
 Name: papi
 Version: 5.2.0
-Release: 10%{?dist}
+Release: 14%{?dist}
 License: BSD
 Group: Development/System
 URL: http://icl.cs.utk.edu/papi/
@@ -13,7 +13,10 @@ Patch200: papi-aarch64.patch
 Patch201: papi-xgene.patch
 Patch300: papi-coverity.patch
 Patch400: papi-hsw_ep.patch
+Patch401: papi-kvmrapl.patch
 Patch500: papi-sys_mem_info.patch
+Patch700: papi-krentel.patch
+Patch900: papi-inficonst.patch
 BuildRequires: autoconf
 BuildRequires: doxygen
 BuildRequires: ncurses-devel
@@ -68,7 +71,10 @@ the PAPI user-space libraries and interfaces.
 %patch201 -p1
 %patch300 -p1
 %patch400 -p1
+%patch401 -p1
 %patch500 -p1
+%patch700 -p1
+%patch900 -p1
 
 %build
 %if %{without bundled_libpfm}
@@ -150,6 +156,18 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/*.a
 
 %changelog
+* Mon Aug 10 2015 William Cohen <wcohen@redhat.com> - 5.2.0-14
+- Fix build for newer infiband libs. rhbz1251645
+
+* Mon Jun 29 2015 William Cohen <wcohen@redhat.com> - 5.2.0-13
+- Bump and rebuild.
+
+* Fri Jun 26 2015 William Cohen <wcohen@redhat.com> - 5.2.0-12
+- Improved check that rapl is supported. rhbz1228832
+
+* Thu Jun 4 2015 William Cohen <wcohen@redhat.com> - 5.2.0-11
+- Correct krentel test. rhbz1191199
+
 * Thu Oct 16 2014 William Cohen <wcohen@redhat.com> - 5.2.0-10
 - Bump and rebuid for chained build. rhbz1126091
 
