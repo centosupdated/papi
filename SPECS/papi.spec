@@ -8,7 +8,7 @@
 Summary: Performance Application Programming Interface
 Name: papi
 Version: 5.6.0
-Release: 10%{?dist}
+Release: 11%{?dist}
 License: BSD
 Group: Development/System
 Requires: papi-libs = %{version}-%{release}
@@ -17,6 +17,7 @@ Source0: http://icl.cs.utk.edu/projects/papi/downloads/%{name}-%{version}.tar.gz
 Patch1: papi-ldflags.patch
 Patch2: papi-divzero.patch
 Patch3: papi-rhbz1807346.patch
+Patch4: papi-thread_init.patch
 BuildRequires: autoconf
 BuildRequires: doxygen
 BuildRequires: ncurses-devel
@@ -83,6 +84,7 @@ the PAPI user-space libraries and interfaces.
 %patch1 -p1 -b .ldflags
 %patch2 -p1 -b .divzero
 %patch3 -p1 -b .rhbz1807346
+%patch4 -p1 -b .thread_init
 
 %build
 %if %{without bundled_libpfm}
@@ -165,6 +167,9 @@ chrpath --delete $RPM_BUILD_ROOT%{_libdir}/*.so*
 %{_libdir}/*.a
 
 %changelog
+* Fri Aug 21 2020 William Cohen <wcohen@redhat.com> - 5.6.0-11
+- Correct the handling of multiple threads. (rhbz1807346)
+
 * Wed May 27 2020 William Cohen <wcohen@redhat.com> - 5.6.0-10
 - Rebuild with current libpfm-4.10.1.
 
