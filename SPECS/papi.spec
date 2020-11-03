@@ -8,7 +8,7 @@
 Summary: Performance Application Programming Interface
 Name: papi
 Version: 5.6.0
-Release: 9%{?dist}
+Release: 11%{?dist}
 License: BSD
 Group: Development/System
 Requires: papi-libs = %{version}-%{release}
@@ -17,6 +17,7 @@ Source0: http://icl.cs.utk.edu/projects/papi/downloads/%{name}-%{version}.tar.gz
 Patch1: papi-ldflags.patch
 Patch2: papi-divzero.patch
 Patch3: papi-rhbz1807346.patch
+Patch4: papi-thread_init.patch
 BuildRequires: autoconf
 BuildRequires: doxygen
 BuildRequires: ncurses-devel
@@ -25,8 +26,8 @@ BuildRequires: kernel-headers >= 2.6.32
 BuildRequires: chrpath
 BuildRequires: lm_sensors-devel
 %if %{without bundled_libpfm}
-BuildRequires: libpfm-devel >= 4.6.0-1
-BuildRequires: libpfm-static >= 4.6.0-1
+BuildRequires: libpfm-devel >= 4.10.1-3
+BuildRequires: libpfm-static >= 4.10.1-3
 %endif
 # Following required for net component
 BuildRequires: net-tools
@@ -83,6 +84,7 @@ the PAPI user-space libraries and interfaces.
 %patch1 -p1 -b .ldflags
 %patch2 -p1 -b .divzero
 %patch3 -p1 -b .rhbz1807346
+%patch4 -p1 -b .thread_init
 
 %build
 %if %{without bundled_libpfm}
@@ -165,10 +167,15 @@ chrpath --delete $RPM_BUILD_ROOT%{_libdir}/*.so*
 %{_libdir}/*.a
 
 %changelog
+* Fri Aug 21 2020 William Cohen <wcohen@redhat.com> - 5.6.0-11
+- Correct the handling of multiple threads. (rhbz1807346)
+
+* Wed May 27 2020 William Cohen <wcohen@redhat.com> - 5.6.0-10
+- Rebuild with current libpfm-4.10.1.
+
 * Tue May 26 2020 William Cohen <wcohen@redhat.com> - 5.6.0-9
 - Correct typo in papi-testsuite description.
 - Add papi-libs for papi-testsuite and papi-devel.
-- 
 
 * Fri Nov 2 2018 Fedora Release Engineering <releng@fedoraproject.org> - 5.6.0-8
 - Pull in patch to avoid division-by-0.
