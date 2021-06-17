@@ -8,7 +8,7 @@
 Summary: Performance Application Programming Interface
 Name: papi
 Version: 5.6.0
-Release: 11%{?dist}
+Release: 14%{?dist}
 License: BSD
 Group: Development/System
 Requires: papi-libs = %{version}-%{release}
@@ -18,6 +18,9 @@ Patch1: papi-ldflags.patch
 Patch2: papi-divzero.patch
 Patch3: papi-rhbz1807346.patch
 Patch4: papi-thread_init.patch
+Patch5: papi-mx.patch
+Patch6: papi-bz1908126.patch
+Patch7: papi-rhbz1918721.patch
 BuildRequires: autoconf
 BuildRequires: doxygen
 BuildRequires: ncurses-devel
@@ -85,6 +88,9 @@ the PAPI user-space libraries and interfaces.
 %patch2 -p1 -b .divzero
 %patch3 -p1 -b .rhbz1807346
 %patch4 -p1 -b .thread_init
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
 
 %build
 %if %{without bundled_libpfm}
@@ -167,6 +173,15 @@ chrpath --delete $RPM_BUILD_ROOT%{_libdir}/*.so*
 %{_libdir}/*.a
 
 %changelog
+* Tue May 25 2021 William Cohen <wcohen@redhat.com> - 5.6.0-14
+- Disable problematic IBM Power9 events.
+
+* Tue May 25 2021 William Cohen <wcohen@redhat.com> - 5.6.0-13
+- Add Fujitsu A64FX support.
+
+* Tue May 18 2021 William Cohen <wcohen@redhat.com> - 5.6.0-12
+- Improvements to mx component.
+
 * Fri Aug 21 2020 William Cohen <wcohen@redhat.com> - 5.6.0-11
 - Correct the handling of multiple threads. (rhbz1807346)
 
