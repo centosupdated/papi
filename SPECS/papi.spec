@@ -11,7 +11,7 @@
 Summary: Performance Application Programming Interface
 Name: papi
 Version: 6.0.0
-Release: 10%{?dist}
+Release: 11%{?dist}
 License: BSD
 Requires: papi-libs = %{version}-%{release}
 URL: http://icl.cs.utk.edu/papi/
@@ -25,6 +25,7 @@ Patch1: papi-python3.patch
 Patch2: papi-a64fx.patch
 Patch4: papi-config.patch
 Patch5: papi-nostatic.patch
+Patch6: papi-lto.patch
 BuildRequires: make
 BuildRequires: autoconf
 BuildRequires: doxygen
@@ -96,13 +97,9 @@ the PAPI user-space libraries and interfaces.
 %patch2 -p1 -b .a64fx
 %patch4 -p1
 %patch5 -p1
+%patch6 -p1
 
 %build
-# This package fails to build with LTO due to undefined symbols.  LTO
-# was disabled in OpenSuSE as well, but with no real explanation why
-# beyond the undefined symbols.  It really shold be investigated further.
-# Disable LTO
-%define _lto_cflags %{nil}
 
 %if %{without bundled_libpfm}
 # Build our own copy of libpfm.
@@ -193,6 +190,9 @@ chrpath --delete $RPM_BUILD_ROOT%{_libdir}/*.so*
 %endif
 
 %changelog
+* Thu Nov 04 2021 William Cohen <wcohen@redhat.com> - 6.0.0-11
+- Allow build with LTO enable. rhbz#1986635
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 6.0.0-10
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
