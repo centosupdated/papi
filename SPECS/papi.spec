@@ -8,7 +8,7 @@
 Summary: Performance Application Programming Interface
 Name: papi
 Version: 5.6.0
-Release: 15%{?dist}
+Release: 16%{?dist}
 License: BSD
 Group: Development/System
 Requires: papi-libs = %{version}-%{release}
@@ -24,6 +24,7 @@ Patch7: papi-rhbz1918721.patch
 Patch8: papi-rhbz2037417.patch
 Patch9: papi-rhbz2037426.patch
 Patch10: papi-rhbz2037427.patch
+Patch11: papi-zen.patch
 BuildRequires: autoconf
 BuildRequires: doxygen
 BuildRequires: ncurses-devel
@@ -97,6 +98,7 @@ the PAPI user-space libraries and interfaces.
 %patch8 -p1
 %patch9 -p1
 %patch10 -p1
+%patch11 -p1
 
 %build
 %if %{without bundled_libpfm}
@@ -179,6 +181,9 @@ chrpath --delete $RPM_BUILD_ROOT%{_libdir}/*.so*
 %{_libdir}/*.a
 
 %changelog
+* Fri May 6 2022 William Cohen <wcohen@redhat.com> - 5.6.0-16
+- AMD Zen2/3 support (rhbz2071558)
+
 * Tue Apr 19 2022 William Cohen <wcohen@redhat.com> - 5.6.0-15
 - Fujitsu A64FX improvements. (rhbz2037417,rhbz2037426,rhbz2037427)
 
