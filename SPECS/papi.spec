@@ -8,7 +8,7 @@
 Summary: Performance Application Programming Interface
 Name: papi
 Version: 5.6.0
-Release: 14%{?dist}.1
+Release: 16%{?dist}
 License: BSD
 Group: Development/System
 Requires: papi-libs = %{version}-%{release}
@@ -181,8 +181,11 @@ chrpath --delete $RPM_BUILD_ROOT%{_libdir}/*.so*
 %{_libdir}/*.a
 
 %changelog
-* Thu May 19 2022 William Cohen <wcohen@redhat.com> - 5.6.0-14.1
-- AMD Zen2/3 support (RHBZ #2088284)
+* Fri May 6 2022 William Cohen <wcohen@redhat.com> - 5.6.0-16
+- AMD Zen2/3 support (rhbz2071558)
+
+* Tue Apr 19 2022 William Cohen <wcohen@redhat.com> - 5.6.0-15
+- Fujitsu A64FX improvements. (rhbz2037417,rhbz2037426,rhbz2037427)
 
 * Tue May 25 2021 William Cohen <wcohen@redhat.com> - 5.6.0-14
 - Disable problematic IBM Power9 events.
