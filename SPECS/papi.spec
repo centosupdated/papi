@@ -11,7 +11,7 @@
 Summary: Performance Application Programming Interface
 Name: papi
 Version: 6.0.0
-Release: 11%{?dist}
+Release: 12%{?dist}
 License: BSD
 Requires: papi-libs = %{version}-%{release}
 URL: http://icl.cs.utk.edu/papi/
@@ -26,6 +26,7 @@ Patch2: papi-a64fx.patch
 Patch4: papi-config.patch
 Patch5: papi-nostatic.patch
 Patch6: papi-lto.patch
+Patch7: papi-rhbz1923967.patch
 BuildRequires: make
 BuildRequires: autoconf
 BuildRequires: doxygen
@@ -98,6 +99,7 @@ the PAPI user-space libraries and interfaces.
 %patch4 -p1
 %patch5 -p1
 %patch6 -p1
+%patch7 -p1
 
 %build
 
@@ -190,6 +192,9 @@ chrpath --delete $RPM_BUILD_ROOT%{_libdir}/*.so*
 %endif
 
 %changelog
+* Thu May 26 2022 William Cohen <wcohen@redhat.com> - 6.0.0-12
+- Disable problematic IBM Power9 events. (RHBZ#1923967)
+
 * Thu Nov 04 2021 William Cohen <wcohen@redhat.com> - 6.0.0-11
 - Allow build with LTO enable. rhbz#1986635
 
